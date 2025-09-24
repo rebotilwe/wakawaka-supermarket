@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic document settings -->
+  <meta charset="UTF-8"> <!-- Character encoding for proper text display -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes the site responsive on mobile devices -->
+  <title>Wakawaka Super Market - Order</title> <!-- Browser tab title -->
+
+  <!-- External styling and JavaScript -->
+  <link rel="stylesheet" href="style.css"> <!-- Link to external CSS file -->
+  <script src="app.js" defer></script> <!-- Link to external JS; 'defer' ensures it runs after HTML is parsed -->
+</head>
+<body>
+  <!-- ===== Header Section ===== -->
+  <header>
+    <!-- Company logo -->
+    <img src="assets/logo.png" alt="Wakawaka Super Market Logo" class="logo">
+    <!-- Site name -->
+    <h1>Wakawaka Super Market</h1>
+    <!-- Navigation links -->
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="order.html">Order</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main>
+    <h2>Place Your Order</h2>
+
+    <!-- Order Form -->
+    <form id="orderForm">
+      <!-- Customer details -->
+      <label>Name: <input type="text" id="name" required></label>
+      <label>Email: <input type="email" id="email" required></label>
+
+      <!-- Frozen Products section -->
+      <fieldset>
+        <legend>Frozen Products</legend>
+        <!-- Each checkbox includes data-price and data-label for use in JavaScript calculations -->
+        <label>
+          <input type="checkbox" class="extra" data-price="80" data-label="Ice Cream 2L">
+          Ice Cream 2L (R80)
+        </label>
+        <label>
+          <input type="checkbox" class="extra" data-price="40" data-label="Yogurt 1Kg">
+          Yogurt 1Kg (R40)
+        </label>
+      </fieldset>
+
+      <!-- Fresh Products section -->
+      <fieldset>
+        <legend>Fresh Products</legend>
+        <label>
+          <input type="checkbox" class="extra" data-price="70" data-label="Bananas 1Kg">
+          Bananas 1Kg (R70)
+        </label>
+        <label>
+          <input type="checkbox" class="extra" data-price="70" data-label="Tomato 3Kg">
+          Tomato 3Kg (R70)
+        </label>
+        <label>
+          <input type="checkbox" class="extra" data-price="150" data-label="Potato 10Kg">
+          Potato 10Kg (R150)
+        </label>
+      </fieldset>
+
+      <!-- Delivery Options -->
+      <fieldset>
+        <legend>Delivery Option</legend>
+        <!-- Radio buttons: only one can be selected -->
+        <label>
+          <input type="radio" name="delivery" value="delivery" checked>
+          Delivery (R50)
+        </label>
+        <label>
+          <input type="radio" name="delivery" value="pickup">
+          Pick-up (Free)
+        </label>
+      </fieldset>
+
+      <!-- Form action buttons -->
+      <!-- 'Calculate Total' triggers a JS function to compute price -->
+      <button type="button" onclick="handleCalculate()">Calculate Total</button>
+      <!-- Submits the form and triggers order handling in app.js -->
+      <button type="submit">Place Order</button>
+      <!-- Resets the form fields using a JS function -->
+      <button type="button" onclick="resetForm()">Reset</button>
+    </form>
+
+    <!-- Containers for dynamic messages and order summary -->
+    <div id="message"></div>
+    <div id="summary"></div>
+  </main>
+
+  <!-- ===== Footer Section ===== -->
+  <footer>
+    <!-- Simple contact detail -->
+    <p>📞 Call us: 012-345-6789</p>
+  </footer>
+</body>
+</html>
